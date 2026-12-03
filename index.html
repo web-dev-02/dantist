@@ -1,0 +1,2385 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <!-- Разработка сайта: Игорь Казаков | Портфолио: https://web-dev-02.github.io/site/ | Telegram: @igor_k95 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#075e55">
+  <meta name="description" content="Стоматология «Дантист» в Салавате. Имплантация Osstem, хирургия, лечение и протезирование. Цены, врачи, калькулятор стоимости и запись на приём.">
+  <title>Стоматология «Дантист» в Салавате — цены и запись на приём</title>
+  <link rel="icon" href="./logo.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;650;700;750;800&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/utilities.min.css">
+  <style>
+    :root {
+      --ink: #112f32;
+      --muted: #506668;
+      --teal: #08766a;
+      --dark: #075c53;
+      --pale: #eaf7f3;
+      --line: #dbe7e4;
+      --slate: #f8fafc;
+      --coral: #ef4444;
+      --shadow: 0 12px 35px #0e493b12;
+      font-family: Manrope,Inter,Arial,sans-serif;
+      color: var(--ink);
+      background: white;
+      scroll-behavior: smooth;
+      scroll-padding-top: 115px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    button, a, input, select, textarea, summary {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      cursor: pointer;
+      color: inherit;
+    }
+
+    button:disabled {
+      cursor: default;
+    }
+
+    button {
+      border: 0;
+      background: transparent;
+    }
+
+    h1, h2, h3, p, figure, blockquote, ul, dl, dd {
+      margin: 0;
+    }
+
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #0284c7;
+      outline-offset: 4px;
+    }
+
+    [hidden] {
+      display: none!important;
+    }
+
+    .wrap {
+      width: min(1280px,91.4%);
+      margin-inline: auto;
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+    }
+
+    .sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .skip {
+      position: fixed;
+      top: -80px;
+      left: 1rem;
+      background: white;
+      padding: 10px 18px;
+      z-index: 100;
+    }
+
+    .skip:focus {
+      top: 8px;
+    }
+
+    .sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .utility {
+      background: #124b46;
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 600;
+    }
+
+    .utility-inner, .utility-item, .utility-links, .navrow, .brand, .nav, .actions, .btn, .chips, .chip, .stat, .price-line, .section-head, .doc-special, .reviews-link, .contact-row, .footer-inner, .mini-title, .dialog-head, .dialog-controls, .stepper, .line-total, .modal-grid, .mobile-actions {
+      display: flex;
+      align-items: center;
+    }
+
+    .utility-inner {
+      min-height: 33px;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .utility-links {
+      gap: 26px;
+    }
+
+    .utility-item {
+      gap: 7px;
+    }
+
+    .utility-item .icon {
+      width: 15px;
+      height: 15px;
+      color: #a6e2d5;
+    }
+
+    .utility a:hover, .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .navrow {
+      min-height: 78px;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      gap: 9px;
+      white-space: nowrap;
+      line-height: 1.04;
+    }
+
+    .brand img {
+      width: 46px;
+      height: 49px;
+      object-fit: contain;
+    }
+
+    .brand small {
+      display: block;
+      font-size: .69rem;
+      font-weight: 750;
+      letter-spacing: .065em;
+      margin-bottom: 4px;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 1.52rem;
+      letter-spacing: -.06em;
+      font-weight: 800;
+    }
+
+    .nav {
+      gap: clamp(12px,1.45vw,26px);
+    }
+
+    .nav a, .phone {
+      font-weight: 750;
+      font-size: .86rem;
+      white-space: nowrap;
+    }
+
+    .nav a:hover, .text-link:hover, .phone:hover {
+      color: var(--teal);
+    }
+
+    .actions {
+      gap: 17px;
+    }
+
+    .phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .phone .icon {
+      width: 15px;
+      height: 15px;
+      color: var(--teal);
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 12px;
+      min-height: 48px;
+      padding: 12px 20px;
+      font-size: .91rem;
+      font-weight: 800;
+      line-height: 1.25;
+      text-align: center;
+      transition: background .15s,box-shadow .15s,transform .15s;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: white;
+      box-shadow: 0 5px 13px #06685f17;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--dark);
+    }
+
+    .btn-secondary {
+      border: 1px solid #9dbdb8;
+      background: white;
+      color: #175e57;
+    }
+
+    .btn-secondary:hover {
+      background: #f3fbf9;
+    }
+
+    .btn .icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    .navrow .btn {
+      min-height: 42px;
+      padding: 10px 18px;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      display: inline-grid;
+      place-items: center;
+      background: white;
+    }
+
+    .menu-btn, .mobile-nav {
+      display: none;
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: linear-gradient(105deg,#f3faf7 8%,#e8f6f1 63%,#dcefe9);
+    }
+
+    .rings {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .rings:before, .rings:after {
+      content: "";
+      position: absolute;
+      aspect-ratio: 1;
+      border: 1px solid #92c9b64d;
+      border-radius: 50%;
+      width: 720px;
+      right: -275px;
+      top: -300px;
+      box-shadow: 0 0 0 27px #ffffff20,0 0 0 28px #92c9b632,0 0 0 56px #ffffff15,0 0 0 57px #92c9b633,0 0 0 88px #ffffff15,0 0 0 89px #92c9b62e;
+    }
+
+    .rings:after {
+      width: 620px;
+      top: auto;
+      bottom: -625px;
+      left: 3%;
+      right: auto;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      align-items: center;
+      gap: clamp(38px,5vw,85px);
+      padding-block: clamp(38px,4vw,65px);
+    }
+
+    .hero-chip, .tag, .category {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: .79rem;
+      line-height: 1.2;
+    }
+
+    .hero-chip {
+      color: #10665a;
+      background: #d9eee5;
+      padding: 8px 12px;
+    }
+
+    .hero-chip .icon {
+      width: 15px;
+      height: 15px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.85rem,4.35vw,4.25rem);
+      font-weight: 800;
+      letter-spacing: -.067em;
+      line-height: 1.055;
+      margin: 19px 0 15px;
+    }
+
+    .hero h1 .location {
+      color: var(--teal);
+    }
+
+    .hero h1 small {
+      display: block;
+      font-size: clamp(1.05rem,1.45vw,1.4rem);
+      line-height: 1.38;
+      letter-spacing: -.034em;
+      font-weight: 750;
+      margin-top: 15px;
+    }
+
+    .hero .intro {
+      color: #425d5b;
+      line-height: 1.65;
+      max-width: 58ch;
+      font-size: clamp(.97rem,1.1vw,1.06rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .hero-actions .btn {
+      min-height: 50px;
+    }
+
+    .hero-visual {
+      position: relative;
+      margin: 0 0 10px 8px;
+      align-self: stretch;
+      min-height: 360px;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 42%;
+      border-radius: 26px 82px 26px 26px;
+      background: #d4e5e1;
+    }
+
+    .hero-offer {
+      position: absolute;
+      left: -19px;
+      bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      border: 1px solid #ffffffd9;
+      border-radius: 16px;
+      background: #fffffff5;
+      padding: 14px 18px;
+      box-shadow: 0 8px 30px #173a3a22;
+      backdrop-filter: blur(8px);
+    }
+
+    .offer-icon, .stat-icon, .contact-icon {
+      display: inline-grid;
+      place-items: center;
+      flex: none;
+      color: var(--teal);
+      background: #e8f5ef;
+      border-radius: 14px;
+    }
+
+    .offer-icon {
+      width: 47px;
+      height: 47px;
+    }
+
+    .offer-icon .icon {
+      width: 27px;
+      height: 27px;
+    }
+
+    .hero-offer figcaption {
+      font-size: .84rem;
+      font-weight: 800;
+    }
+
+    .price-line {
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .price-line b {
+      font-size: 1.3rem;
+      letter-spacing: -.045em;
+    }
+
+    .price-line s, .row-money s {
+      color: #667675;
+      font-size: .83rem;
+      font-weight: 600;
+    }
+
+    .tag {
+      padding: 4px 8px;
+      background: #ffebe7;
+      color: #ad352c;
+    }
+
+    .hero-offer .tag {
+      font-size: .72rem;
+    }
+
+    .stats {
+      border-block: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .stats-inner {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      padding-block: 23px;
+    }
+
+    .stat {
+      gap: 13px;
+      padding: 4px clamp(12px,2.1vw,32px);
+      border-left: 1px solid var(--line);
+    }
+
+    .stat:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .stat:last-child {
+      padding-right: 0;
+    }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+    }
+
+    .stat-icon .icon {
+      width: 23px;
+      height: 23px;
+    }
+
+    .stat b {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -.045em;
+    }
+
+    .stat small {
+      display: block;
+      color: var(--muted);
+      font-size: .79rem;
+      margin-top: 2px;
+    }
+
+    .stat.rating:hover b {
+      text-decoration: underline;
+    }
+
+    .section {
+      padding-block: clamp(54px,6vw,92px);
+    }
+
+    .section-head {
+      justify-content: space-between;
+      gap: 22px;
+      align-items: flex-end;
+      margin-bottom: 26px;
+    }
+
+    .section h2, .contact-info h2 {
+      font-size: clamp(2.1rem,3.35vw,3.25rem);
+      letter-spacing: -.06em;
+      line-height: 1.12;
+      font-weight: 800;
+    }
+
+    .section-head p, .section-copy, .subtle {
+      color: var(--muted);
+    }
+
+    .section-head p {
+      margin-top: 8px;
+      line-height: 1.55;
+    }
+
+    .text-link, .reviews-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .88rem;
+      font-weight: 800;
+      color: #0c6a60;
+    }
+
+    .text-link .icon, .reviews-link .icon {
+      width: 17px;
+      height: 17px;
+    }
+
+    .promo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .promo-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0,1.25fr) minmax(0,1fr);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: #ecf6f2;
+      min-height: 242px;
+    }
+
+    .promo-card:nth-child(2) {
+      background: #edf5f8;
+    }
+
+    .promo-body {
+      padding: clamp(18px,2vw,32px);
+      display: flex;
+      align-items: flex-start;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .promo-body .category {
+      color: #235e53;
+      background: white;
+      padding: 5px 9px;
+    }
+
+    .promo-body h3, .doc h3, .about h3, .booking h2, .calc-summary h3 {
+      line-height: 1.19;
+      letter-spacing: -.045em;
+      font-size: clamp(1.24rem,1.65vw,1.6rem);
+      font-weight: 800;
+    }
+
+    .promo-body .text-link {
+      padding: 3px 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .promo-image {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      min-height: 210px;
+    }
+
+    .promo-image[data-media=consultation] {
+      object-position: 51% center;
+    }
+
+    .promo-body .price-line b {
+      font-size: 1.12rem;
+    }
+
+    .price-details, .calc-group {
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: #fff;
+    }
+
+    .price-details {
+      margin-top: 20px;
+    }
+
+    .price-details>summary, .calc-group>summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .price-details>summary {
+      padding: 19px 24px;
+    }
+
+    .price-details summary::-webkit-details-marker, .calc-group summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .chev {
+      transition: transform .2s;
+    }
+
+    .price-details[open]>summary .chev, .calc-group[open]>summary .chev {
+      transform: rotate(180deg);
+    }
+
+    .price-details[open]>summary, .calc-group[open]>summary {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .price-list {
+      padding: 0 24px;
+    }
+
+    .price-row {
+      display: grid;
+      grid-template-columns: minmax(220px,1fr) minmax(155px,auto) 125px;
+      gap: 18px;
+      align-items: center;
+      padding: 17px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .price-row:last-child, .calc-row:last-child {
+      border-bottom: 0;
+    }
+
+    .price-row h3 {
+      font-size: 1rem;
+      font-weight: 750;
+      line-height: 1.4;
+    }
+
+    .price-row p, .doc p {
+      color: var(--muted);
+      font-size: .88rem;
+      margin-top: 4px;
+    }
+
+    .row-money {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .row-money b, .price-line b, .stepper output, .cost, .savings {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .row-money b {
+      white-space: nowrap;
+    }
+
+    .price-row .btn {
+      min-height: 38px;
+      padding: 8px 12px;
+      font-size: .84rem;
+    }
+
+    .tinted {
+      background: #f2f8f6;
+      border-block: 1px solid var(--line);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0,1.7fr) minmax(310px,1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .calc-groups {
+      display: grid;
+      gap: 10px;
+    }
+
+    .calc-group>summary {
+      padding: 18px 20px;
+    }
+
+    .mini-title {
+      gap: 10px;
+    }
+
+    .mini-title>.icon {
+      color: var(--teal);
+    }
+
+    .calc-rows {
+      padding: 0 20px;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      border-bottom: 1px solid var(--line);
+      padding: 13px 0;
+    }
+
+    .calc-name {
+      font-weight: 650;
+      font-size: .92rem;
+    }
+
+    .calc-unit {
+      font-size: .82rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .stepper {
+      flex: none;
+      gap: 1px;
+      padding: 2px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--slate);
+    }
+
+    .stepper button {
+      width: 31px;
+      height: 33px;
+      font-size: 1.15rem;
+      font-weight: 750;
+      color: var(--dark);
+      padding: 0;
+    }
+
+    .stepper button:disabled {
+      color: #9aa8a6;
+    }
+
+    .stepper output {
+      min-width: 24px;
+      text-align: center;
+      font-size: .87rem;
+      font-weight: 800;
+    }
+
+    .check {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--teal);
+      flex: none;
+    }
+
+    .calc-summary {
+      position: sticky;
+      top: 127px;
+      border-radius: 22px;
+      background: #fff;
+      padding: clamp(21px,2.5vw,34px);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .calc-summary h3 {
+      margin-bottom: 14px;
+    }
+
+    .selected-list {
+      display: grid;
+      gap: 7px;
+      font-size: .86rem;
+      overflow-wrap: anywhere;
+    }
+
+    .selected-list li {
+      display: flex;
+      gap: 16px;
+      justify-content: space-between;
+    }
+
+    .selected-list span:last-child {
+      white-space: nowrap;
+    }
+
+    .empty, .calc-note, .booking-note {
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    .totals {
+      margin-block: 18px 13px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .line-total {
+      justify-content: space-between;
+      gap: 10px;
+      font-size: .84rem;
+      font-weight: 650;
+    }
+
+    .line-total+.line-total {
+      margin-top: 4px;
+    }
+
+    .cost {
+      font-size: 1.45rem;
+      font-weight: 800;
+      white-space: nowrap;
+      letter-spacing: -.04em;
+    }
+
+    .savings {
+      white-space: nowrap;
+    }
+
+    .has-savings {
+      color: #047857;
+    }
+
+    .calc-summary .btn {
+      width: 100%;
+      margin-top: 18px;
+    }
+
+    .btn:disabled {
+      background: #e2ebe8;
+      color: #506460;
+      box-shadow: none;
+    }
+
+    .team-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .team-figure {
+      position: relative;
+      overflow: hidden;
+      border-radius: 23px;
+      min-height: 350px;
+    }
+
+    .team-figure img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+    }
+
+    .team-figure figcaption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent,#092b2be6);
+      padding: 50px 20px 19px;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 750;
+      letter-spacing: -.035em;
+    }
+
+    .doctors {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 16px;
+    }
+
+    .doc {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: white;
+    }
+
+    .doc-intro {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .avatar {
+      flex: none;
+      width: 62px;
+      height: 70px;
+      object-fit: cover;
+      object-position: center 25%;
+      border-radius: 13px;
+    }
+
+    .initials {
+      display: grid;
+      place-items: center;
+      background: #e8f4ef;
+      color: #226c5e;
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+
+    .doc h3 {
+      font-size: 1.1rem;
+      line-height: 1.26;
+      overflow-wrap: break-word;
+    }
+
+    .doc-special {
+      font-size: .75rem;
+      color: #17675e;
+      background: #e7f4ef;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-weight: 750;
+    }
+
+    .doc p {
+      margin: 8px 0 15px;
+    }
+
+    .doc .text-link {
+      margin-top: auto;
+      padding: 0;
+    }
+
+    .gallery-head {
+      margin: 39px 0 16px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(5,minmax(0,1fr));
+      gap: 12px;
+    }
+
+    .gallery button {
+      padding: 0;
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--pale);
+    }
+
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 1.12;
+      object-fit: cover;
+      object-position: center 30%;
+      transition: transform .25s;
+    }
+
+    .gallery button:hover img {
+      transform: scale(1.035);
+    }
+
+    .zoom {
+      position: absolute;
+      right: 9px;
+      bottom: 9px;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #fffffff0;
+      color: var(--teal);
+    }
+
+    .zoom .icon {
+      width: 16px;
+      height: 16px;
+    }
+
+    .reviews {
+      background: var(--slate);
+      border-block: 1px solid var(--line);
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 16px;
+    }
+
+    .review-card {
+      padding: 24px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+    }
+
+    .review-card>.icon {
+      color: var(--teal);
+      width: 26px;
+      height: 26px;
+      margin-bottom: 12px;
+    }
+
+    .review-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .review-card p {
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .review-card a {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: .78rem;
+      color: var(--teal);
+      text-decoration: underline;
+    }
+
+    .rating-note {
+      font-size: .83rem;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr);
+      gap: clamp(22px,4vw,60px);
+    }
+
+    .contact-info h2 {
+      margin-bottom: 22px;
+    }
+
+    .contact-rows {
+      display: grid;
+      gap: 16px;
+    }
+
+    .contact-row {
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .contact-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+    }
+
+    .contact-row dt {
+      font-weight: 800;
+      font-size: .91rem;
+    }
+
+    .contact-row dd {
+      font-size: .92rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .contact-row dd a {
+      color: var(--teal);
+      font-weight: 750;
+    }
+
+    .entrance-card {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-align: left;
+      background: #f4f9f7;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 9px 14px 9px 9px;
+      margin-top: 23px;
+      width: 100%;
+      max-width: 430px;
+    }
+
+    .entrance-card img {
+      width: 87px;
+      height: 62px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .entrance-card b, .entrance-card small {
+      display: block;
+    }
+
+    .entrance-card small {
+      font-size: .79rem;
+      color: var(--muted);
+    }
+
+    .entrance-card .icon {
+      margin-left: auto;
+      color: var(--teal);
+    }
+
+    .map-box {
+      min-height: 370px;
+      display: flex;
+      flex-direction: column;
+      background: #edf3f1;
+      border-radius: 23px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .map-box iframe {
+      width: 100%;
+      flex: 1;
+      min-height: 290px;
+      border: 0;
+    }
+
+    .map-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 16px;
+      background: white;
+    }
+
+    .map-caption b {
+      font-size: .9rem;
+    }
+
+    .map-caption .btn {
+      min-height: 39px;
+      font-size: .82rem;
+      padding: 8px 12px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      background: #f4f8f7;
+    }
+
+    .footer-inner {
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 22px;
+    }
+
+    .footer-credit {
+      text-align: center;
+      border-top: 1px solid var(--line);
+      font-size: .8rem;
+      color: var(--muted);
+      padding: 12px;
+    }
+
+    .footer-credit a {
+      text-decoration: underline;
+    }
+
+    .footer .brand img {
+      border-radius: 7px;
+    }
+
+    dialog {
+      border: 0;
+      color: var(--ink);
+      max-height: calc(100dvh - 28px);
+      overscroll-behavior: contain;
+      border-radius: 22px;
+      box-shadow: 0 20px 80px #072f3045;
+      padding: 0;
+      margin: auto;
+    }
+
+    dialog::backdrop {
+      background: #092c2fd9;
+      backdrop-filter: blur(4px);
+    }
+
+    body.locked {
+      overflow: hidden;
+    }
+
+    .booking {
+      width: min(535px,calc(100% - 24px));
+      background: white;
+    }
+
+    .booking-inner {
+      padding: 24px;
+    }
+
+    .dialog-head {
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .dialog-head h2 {
+      font-size: 1.65rem;
+      letter-spacing: -.05em;
+    }
+
+    .dialog-head .icon-btn {
+      flex: none;
+    }
+
+    .booking label {
+      display: block;
+      font-size: .87rem;
+      font-weight: 750;
+    }
+
+    .booking input, .booking select, .booking textarea, .manual-message textarea {
+      display: block;
+      width: 100%;
+      border: 1px solid #bbccc8;
+      border-radius: 9px;
+      padding: 10px 12px;
+      color: var(--ink);
+      background: white;
+      margin-top: 5px;
+      font-size: 1rem;
+    }
+
+    .booking select {
+      appearance: none;
+      padding-right: 32px;
+      background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23154b45' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center/15px no-repeat;
+    }
+
+    .booking textarea {
+      resize: vertical;
+      min-height: 66px;
+    }
+
+    .fields>*+* {
+      margin-top: 16px;
+    }
+
+    .book-summary {
+      background: #edf7f3;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: .86rem;
+    }
+
+    .book-summary b {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .book-summary pre {
+      font: inherit;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin: 0;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .whatsapp {
+      background: #25d366;
+      color: #082b16;
+    }
+
+    .max {
+      background: linear-gradient(110deg,#0077ff,#5349d6);
+      color: white;
+    }
+
+    .messenger-icon {
+      width: 21px;
+      height: 21px;
+      flex: none;
+    }
+
+    .message-status {
+      font-size: .9rem;
+      color: var(--dark);
+      font-weight: 750;
+    }
+
+    .message-status:empty {
+      display: none;
+    }
+
+    .lightbox {
+      width: min(960px,calc(100% - 24px));
+      background: #0d2525;
+      color: #fff;
+      padding: 14px;
+    }
+
+    .lightbox .dialog-head {
+      margin: 0 0 10px;
+    }
+
+    .lightbox h2 {
+      font-size: 1rem;
+    }
+
+    .lightbox .icon-btn {
+      background: transparent;
+      color: #fff;
+      border-color: #789191;
+    }
+
+    .light-img {
+      width: 100%;
+      height: min(68dvh,720px);
+      object-fit: contain;
+    }
+
+    .dialog-controls {
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .dialog-controls span {
+      font-size: .87rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      max-width: calc(100% - 28px);
+      width: max-content;
+      background: #153e39;
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px 17px;
+      box-shadow: var(--shadow);
+      font-size: .87rem;
+    }
+
+    .toast:empty {
+      display: none;
+    }
+
+    @media (min-width:640px) {
+      .booking-inner {
+        padding: 32px;
+      }
+    }
+
+    @media (max-width:1150px) {
+      .navrow {
+        gap: 12px;
+      }
+      .nav {
+        gap: 13px;
+      }
+      .nav a {
+        font-size: .79rem;
+      }
+      .actions {
+        gap: 9px;
+      }
+      .phone {
+        font-size: .8rem;
+      }
+      .navrow .btn {
+        padding-inline: 13px;
+      }
+      .hero-grid {
+        gap: 34px;
+      }
+      .team-layout {
+        grid-template-columns: .8fr 2fr;
+      }
+      .doc {
+        padding: 15px;
+      }
+    }
+
+    @media (max-width:1000px) {
+      .nav {
+        display: none;
+      }
+      .menu-btn {
+        display: inline-grid;
+      }
+      .mobile-nav.open {
+        display: block;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        overflow: auto;
+        max-height: calc(100dvh - 100px);
+        padding: 14px 4.3% 20px;
+        background: white;
+        box-shadow: var(--shadow);
+        border-top: 1px solid var(--line);
+      }
+      .mobile-nav nav {
+        display: grid;
+        gap: 1px;
+      }
+      .mobile-nav nav a {
+        padding: 9px 0;
+        font-weight: 700;
+      }
+      .mobile-details {
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+        font-size: .86rem;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .mobile-details p+p {
+        margin-top: 4px;
+      }
+      .navrow {
+        min-height: 65px;
+      }
+      .actions {
+        gap: 12px;
+      }
+      .hero h1 {
+        font-size: clamp(2.5rem,5vw,3.25rem);
+      }
+      .hero-actions .btn {
+        padding-inline: 13px;
+      }
+      .stats-inner {
+        padding-block: 17px;
+      }
+      .stat {
+        gap: 8px;
+        padding-inline: 12px;
+      }
+      .stat-icon {
+        width: 35px;
+        height: 35px;
+      }
+      .stat-icon .icon {
+        width: 19px;
+        height: 19px;
+      }
+      .stat small {
+        font-size: .75rem;
+      }
+      .team-layout {
+        grid-template-columns: 1fr;
+      }
+      .team-figure {
+        min-height: 230px;
+      }
+      .team-figure img {
+        object-position: center 35%;
+      }
+      .calc-grid {
+        grid-template-columns: minmax(0,1.45fr) minmax(275px,1fr);
+      }
+    }
+
+    @media (max-width:759px) {
+      .utility-links {
+        gap: 10px;
+      }
+      .utility-inner>.utility-item {
+        display: none;
+      }
+      .utility-inner {
+        justify-content: center;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding-block: 30px;
+      }
+      .hero h1 {
+        font-size: clamp(2.6rem,7.8vw,3.7rem);
+      }
+      .hero h1 small {
+        font-size: 1.2rem;
+      }
+      .hero-visual {
+        height: clamp(270px,64vw,400px);
+        min-height: 0;
+        margin: 0;
+      }
+      .hero-photo {
+        object-position: center 35%;
+        border-top-right-radius: 58px;
+      }
+      .hero-offer {
+        left: 12px;
+        bottom: 12px;
+      }
+      .stats-inner {
+        grid-template-columns: repeat(2,1fr);
+        row-gap: 16px;
+      }
+      .stat:nth-child(3) {
+        border: 0;
+        padding-left: 0;
+      }
+      .section-head {
+        align-items: flex-start;
+      }
+      .promo-grid, .calc-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .calc-summary {
+        position: static;
+      }
+      .promo-card {
+        min-height: 190px;
+      }
+      .promo-image {
+        min-height: 190px;
+      }
+      .review-grid {
+        grid-template-columns: 1fr;
+      }
+      .review-card {
+        padding: 20px;
+      }
+      .gallery {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+      }
+      .contact-grid {
+        gap: 24px;
+      }
+      .price-row {
+        grid-template-columns: minmax(0,1fr) auto;
+      }
+      .price-row .btn {
+        grid-column: 2;
+      }
+      .price-row .row-money {
+        grid-column: 1;
+        grid-row: auto;
+      }
+      .price-row>div:first-child {
+        grid-column: 1/-1;
+      }
+      .team-figure {
+        min-height: 275px;
+      }
+      .gallery-head {
+        font-size: 1.3rem;
+      }
+    }
+
+    @media (max-width:639px) {
+      :root {
+        scroll-padding-top: 79px;
+      }
+      .wrap {
+        width: calc(100% - 36px);
+      }
+      .utility {
+        display: none;
+      }
+      .navrow {
+        min-height: 65px;
+      }
+      .brand {
+        gap: 5px;
+      }
+      .brand img {
+        width: 33px;
+        height: 40px;
+      }
+      .brand small {
+        font-size: .6rem;
+      }
+      .brand strong {
+        font-size: 1.18rem;
+      }
+      .actions {
+        gap: 7px;
+      }
+      .actions>.phone {
+        display: none;
+      }
+      .navrow .btn {
+        font-size: .82rem;
+        min-height: 39px;
+        padding: 8px 11px;
+      }
+      .navrow .icon-btn {
+        width: 38px;
+        height: 39px;
+      }
+      .hero-grid {
+        padding-block: 26px;
+      }
+      .hero h1 {
+        margin-top: 16px;
+      }
+      .hero h1 small {
+        font-size: 1.08rem;
+        margin-top: 10px;
+      }
+      .hero .intro {
+        font-size: .95rem;
+      }
+      .hero-actions, .modal-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+      .hero-actions {
+        gap: 8px;
+        margin-top: 18px;
+      }
+      .hero-actions .btn, .promo-body .text-link, .doc .text-link, .price-row .btn, .calc-summary .btn, .booking .btn, .map-caption .btn {
+        width: 100%;
+        height: 48px;
+        min-height: 48px;
+      }
+      .hero-offer {
+        gap: 8px;
+        padding: 10px 12px;
+      }
+      .offer-icon {
+        width: 37px;
+        height: 37px;
+      }
+      .hero-offer .price-line {
+        gap: 7px;
+      }
+      .stat {
+        padding-inline: 10px;
+        gap: 8px;
+      }
+      .stat b {
+        font-size: 1.12rem;
+      }
+      .stat small {
+        line-height: 1.35;
+      }
+      .stat-icon {
+        width: 32px;
+        height: 32px;
+      }
+      .section {
+        padding-block: 43px;
+      }
+      .section-head {
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .section-head h2 {
+        font-size: 2rem;
+      }
+      .promo-card {
+        grid-template-columns: 1.4fr 1fr;
+        border-radius: 18px;
+      }
+      .promo-body {
+        padding: 16px;
+        gap: 8px;
+      }
+      .promo-body .text-link, .doc .text-link {
+        justify-content: center;
+        border: 1px solid #9dbdb8;
+        border-radius: 10px;
+        text-decoration: none;
+        background: #fff;
+      }
+      .promo-body h3 {
+        font-size: 1.2rem;
+      }
+      .price-list, .calc-rows {
+        padding-inline: 15px;
+      }
+      .price-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .price-row .btn, .price-row .row-money {
+        grid-column: 1;
+      }
+      .calc-row {
+        gap: 8px;
+      }
+      .calc-group>summary, .price-details>summary {
+        padding: 15px;
+      }
+      .doctors {
+        grid-template-columns: 1fr;
+      }
+      .doc {
+        padding: 18px;
+      }
+      .gallery {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 9px;
+      }
+      .gallery button:last-child {
+        grid-column: 1/-1;
+      }
+      .gallery button:last-child img {
+        aspect-ratio: 2.4;
+      }
+      .map-caption, .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .footer-inner {
+        gap: 13px;
+      }
+      .map-box {
+        min-height: 320px;
+      }
+      .map-box iframe {
+        min-height: 245px;
+      }
+      .booking-inner {
+        padding: 24px;
+      }
+      .section-head .text-link, .reviews-link {
+        min-height: 38px;
+      }
+      .booking h2 {
+        font-size: 1.45rem;
+      }
+    }
+
+    @media (max-width:359px) {
+      .wrap {
+        width: calc(100% - 24px);
+      }
+      .stat-icon {
+        display: none;
+      }
+      .hero h1 {
+        font-size: 2.35rem;
+      }
+      .promo-card {
+        grid-template-columns: 1.5fr .8fr;
+      }
+      .calc-summary {
+        padding: 15px;
+      }
+      .line-total {
+        font-size: .79rem;
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      :root {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none!important;
+        animation: none!important;
+      }
+    }
+
+    .calc-name, .calc-unit {
+      display: block;
+    }
+
+    .hero h1 {
+      word-spacing: .035em;
+    }
+
+    .hero h1 .city {
+      white-space: nowrap;
+    }
+
+    .rings:before, .rings:after {
+      box-shadow: none;
+      background: radial-gradient(circle,transparent 48%,#84bba740 48.12%,transparent 48.35%,transparent 54%,#84bba740 54.12%,transparent 54.35%,transparent 60%,#84bba740 60.12%,transparent 60.35%,transparent 66%,#84bba740 66.12%,transparent 66.35%);
+      border-color: #84bba73b;
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">К основному содержанию</a>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="m6 3 3 4-2 2c1.4 3.5 4 6 7.7 7.7l2-2 4.3 2.8c.2 1.8-1 4-3 4C10 21 3 14 2.8 6c0-1.6 1.1-3.1 3.2-3Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 7h8m-8 5h1m6 0h1m-8 4h1m6 0h1"/></symbol>
+    <symbol id="i-tooth" viewBox="0 0 24 24"><path d="M12 4c-2.6.1-3.1-2-6.1-.9C2.3 4.5 2.8 9.1 4.6 13c1.1 2.5 1 7.9 3.8 8.2 2.2.3 1.8-7.5 3.6-7.5s1.5 7.8 3.7 7.5c2.8-.4 2.7-5.7 3.8-8.2 1.8-3.9 2.4-8.4-1.2-9.9C15.6 2 14.4 4 12 4Z"/><path d="M9 3.3c.4 1.6 1.8 2.5 3.5 2.7"/></symbol>
+    <symbol id="i-medical" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.5 5c-2.6-2.5-6.6-1.9-8.5 1-2-2.9-5.9-3.5-8.5-1C-.4 9 3.4 14 12 20c8.6-6 12.4-11 8.5-15Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 6v5c0 5-3 8.2-8 10.5C7 19.2 4 16 4 11V6Z"/><path d="m8 11 2.5 2.5L16 8.5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.4 7 .9-5.2 5 .9 7-5.7-3.4-6.1 3.4 1.1-7-5-5 7-.9Z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M3 6h.1M3 12h.1M3 18h.1"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 10.5h5m-2.5-2.5v5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11a8.6 8.6 0 0 1-9 9 12 12 0 0 1-4-.7L3 21l1.5-4.9A8.3 8.3 0 0 1 3 11a9 9 0 0 1 18 0Z"/><path d="M8 10h8m-8 4h5"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h8a3.1 3.1 0 0 0 0-6H9a3 3 0 0 1 0-6h8"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></symbol>
+    <symbol id="i-vk" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 5h3.5c.3 5 2.8 9 4.8 9.4V5h3.3v5.5c1.9-.3 4-3.1 4.7-5.5H22c-.6 3.4-3 6.2-4.8 7.3 1.9.9 4.4 3.5 5.2 6.7h-3.8c-.8-2.4-2.8-4.7-5-5v5H12C5.4 19 2 13.2 2 5Z"/></symbol>
+  </svg>
+  <header class="header">
+    <div class="utility"><div class="wrap utility-inner">
+      <div class="utility-links"><a class="utility-item" href="#contacts"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>г. Салават, ул. Дзержинского, 5, 1 этаж</a><span class="utility-item"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>Пн–Пт 09:00–19:00, Сб 09:00–15:00</span></div>
+      <a class="utility-item" href="https://vk.com/dantist_salavat" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-vk"></use></svg>Мы ВКонтакте</a>
+    </div></div>
+    <div class="wrap navrow">
+      <a class="brand" href="#top" aria-label="Стоматология «Дантист» — начало страницы"><img data-media="logo" src="./logo.jpg" alt="" width="46" height="49"><span><small>Стоматология</small><strong>«Дантист»</strong></span></a>
+      <nav class="nav" aria-label="Основное меню"><a href="#prices">Акции и цены</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#doctors">Врачи и фото</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a></nav>
+      <div class="actions"><a class="phone" href="tel:+79174115723"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>+7 (917) 411-57-23</a><button class="btn btn-primary" type="button" data-book>Записаться</button><button type="button" id="menu-button" class="icon-btn menu-btn" aria-controls="mobile-menu" aria-expanded="false" aria-label="Открыть меню"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button></div>
+    </div>
+    <div class="mobile-nav" id="mobile-menu" hidden><nav aria-label="Мобильное меню"><a href="#prices">Акции и цены</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#doctors">Врачи и фото</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a></nav><div class="mobile-details"><p><a class="phone" href="tel:+79174115723"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>+7 (917) 411-57-23</a></p><p>г. Салават, ул. Дзержинского, 5, 1 этаж</p><p>Пн–Пт 09:00–19:00, Сб 09:00–15:00</p></div></div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="rings" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div>
+          <span class="hero-chip"><svg class="icon" aria-hidden="true"><use href="#i-medical"></use></svg>Бесплатная консультация</span>
+          <h1 id="hero-title">Стоматология<br><span class="location">«Дантист»</span> <span class="city">в&nbsp;Салавате</span> <small>— имплантация, хирургия и лечение без боли</small></h1>
+          <p class="intro">Более 12 лет избавляем пациентов от проблем с зубами. Команда опытных врачей, корейские импланты Osstem по спеццене и бесплатная первичная консультация терапевта и ортопеда. 90% пациентов приходят по рекомендациям близких.</p>
+          <div class="hero-actions"><button type="button" class="btn btn-primary w-full sm:w-auto" data-book><svg class="icon" aria-hidden="true"><use href="#i-cal"></use></svg>Записаться на приём</button><a class="btn btn-secondary w-full sm:w-auto" href="#calculator"><svg class="icon" aria-hidden="true"><use href="#i-calc"></use></svg>Рассчитать стоимость</a></div>
+        </div>
+        <div class="hero-visual">
+          <img class="hero-photo" src="./1.jpg" data-media="hero" alt="Врач «Дантиста» в оранжевой маске ведёт приём у стоматологического кресла" fetchpriority="high" width="560" height="480">
+          <figure class="hero-offer"><span class="offer-icon"><svg class="icon" aria-hidden="true"><use href="#i-tooth"></use></svg></span><figcaption>Имплантация Osstem<div class="price-line"><b>20 000 ₽</b><s aria-label="Старая цена 31 500 рублей">31 500 ₽</s><span class="tag">-37%</span></div></figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <div class="stats"><div class="wrap stats-inner">
+      <div class="stat"><span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span><div><b>Более 12 лет</b><small>опыта в Салавате</small></div></div>
+      <div class="stat"><span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-people"></use></svg></span><div><b>90% пациентов</b><small>по рекомендациям</small></div></div>
+      <a class="stat rating" href="#reviews"><span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg></span><div><b>4.3 из 5</b><small>Яндекс Карты · 20+ отзывов</small></div></a>
+      <div class="stat"><span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg></span><div><b>Бесплатно</b><small>первичная консультация</small></div></div>
+    </div></div>
+    <section id="prices" class="section" aria-labelledby="prices-title"><div class="wrap">
+      <div class="section-head"><div><h2 id="prices-title">Акции и цены</h2><p>Имплантация, хирургия и консультации специалистов.</p></div><a id="open-prices" class="text-link" href="#full-prices"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg>Полный прайс-лист</a></div>
+      <div class="promo-grid">
+        <article class="promo-card"><div class="promo-body"><span class="tag">Скидка 37%</span><h3>Имплантация<br>Osstem</h3><div class="price-line"><b>20 000 ₽</b><s>31 500 ₽</s></div><button type="button" class="text-link" data-add="osstem">+ В расчёт</button></div><img class="promo-image" data-media="implantsDetail" alt="Инструменты для имплантации в руках хирурга" loading="lazy"></article>
+        <article class="promo-card"><div class="promo-body"><span class="category">Первичный приём</span><h3>Консультация стоматолога</h3><div class="price-line"><b>Бесплатно</b></div><a class="text-link" id="choose-consult" href="#calculator">Выбрать специалиста</a></div><img class="promo-image" data-media="consultation" alt="Врач объясняет пациентке план лечения" loading="lazy"></article>
+      </div>
+      <details class="price-details" id="full-prices"><summary><span class="mini-title"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg>Актуальный прайс-лист и акции</span><svg class="icon chev" aria-hidden="true"><use href="#i-chev"></use></svg></summary><div class="price-list" id="price-list"></div></details>
+    </div></section>
+    <section id="calculator" class="section tinted" aria-labelledby="calc-title"><div class="wrap">
+      <div class="section-head"><div><h2 id="calc-title">Калькулятор стоимости лечения</h2><p>Выберите услуги и количество, чтобы узнать ориентировочную сумму.</p></div></div>
+      <div class="calc-grid"><div class="calc-groups" id="calc-groups"></div>
+        <aside class="calc-summary" aria-labelledby="estimate-title"><h3 id="estimate-title">Ваш расчёт</h3>
+          <p class="empty" id="empty-estimate">Выбранные услуги появятся здесь.</p><ul class="selected-list" id="selected-list"></ul>
+          <div class="totals" aria-live="polite" aria-atomic="true">
+            <div class="line-total">Итого ориентировочно: <strong class="cost" id="total">0 ₽</strong></div>
+            <div class="line-total" id="saving-line">Ваша экономия по акциям: <strong class="savings" id="savings">0 ₽</strong></div>
+          </div>
+          <p class="calc-note">Консультация терапевта и ортопеда — бесплатно. Точный план и стоимость фиксируются после осмотра.</p>
+          <button type="button" class="btn btn-primary w-full" id="transfer" data-book disabled>Перенести расчёт в заявку</button>
+        </aside>
+      </div>
+    </div></section>
+    <section id="doctors" class="section" aria-labelledby="team-title"><div class="wrap">
+      <div class="section-head"><div><h2 id="team-title">Наши врачи и атмосфера клиники</h2></div></div>
+      <div class="team-layout"><figure class="team-figure"><img data-media="team" alt="Команда стоматологической клиники «Дантист»" loading="lazy"><figcaption>О клинике и команде</figcaption></figure>
+        <div class="doctors">
+            <article class="doc">
+              <div class="doc-intro"><img class="avatar" data-media="doctorMale" alt="Ягафаров Урал Маратович" loading="lazy" width="62" height="70"><h3>Ягафаров Урал Маратович</h3></div>
+              <span class="doc-special">Главный врач · Хирург-имплантолог</span><p>Имплантация Osstem, сложное удаление с разъединением корней, удаление с одномоментной установкой имплантата и синус-лифт.</p>
+              <button type="button" class="text-link" data-book="Ягафаров Урал Маратович"><svg class="icon" aria-hidden="true"><use href="#i-cal"></use></svg>Записаться к врачу</button>
+            </article>
+            <article class="doc">
+              <div class="doc-intro"><img class="avatar" data-media="doctorFemale" alt="Смирнова Светлана Николаевна" loading="lazy" width="62" height="70"><h3>Смирнова Светлана Николаевна</h3></div>
+              <span class="doc-special">Стоматолог-терапевт</span><p>Более 40 лет практики. Бережное лечение кариеса и каналов без боли. Первичная консультация терапевта бесплатно.</p>
+              <button type="button" class="text-link" data-book="Смирнова Светлана Николаевна"><svg class="icon" aria-hidden="true"><use href="#i-cal"></use></svg>Записаться к врачу</button>
+            </article>
+            <article class="doc">
+              <div class="doc-intro"><span class="avatar initials" aria-hidden="true">ДШ</span><h3>Шарипов Дамир Хайдарович</h3></div>
+              <span class="doc-special">Врач-стоматолог</span><p>Терапевтический и ортопедический приём. Внимательный подход к каждому пациенту.</p>
+              <button type="button" class="text-link" data-book="Шарипов Дамир Хайдарович"><svg class="icon" aria-hidden="true"><use href="#i-cal"></use></svg>Записаться к врачу</button>
+            </article>
+            <article class="doc">
+              <div class="doc-intro"><span class="avatar initials" aria-hidden="true">РХ</span><h3>Хайдаров Рашид Фазилович</h3></div>
+              <span class="doc-special">Стоматолог-ортопед</span><p>Современное протезирование. Бесплатная консультация по восстановлению зубов.</p>
+              <button type="button" class="text-link" data-book="Хайдаров Рашид Фазилович"><svg class="icon" aria-hidden="true"><use href="#i-cal"></use></svg>Записаться к врачу</button>
+            </article>
+        </div>
+      </div>
+      <h3 class="gallery-head">Фотогалерея клиники и специалистов</h3>
+      <div class="gallery">
+            <button type="button" data-gallery="0" aria-label="Увеличить фото — Портрет врача в кабинете"><img data-media="gallery" data-index="0" alt="Портрет врача в кабинете" loading="lazy"><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"></use></svg></span></button>
+            <button type="button" data-gallery="1" aria-label="Увеличить фото — Рабочее место стоматолога"><img data-media="gallery" data-index="1" alt="Рабочее место стоматолога" loading="lazy"><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"></use></svg></span></button>
+            <button type="button" data-gallery="2" aria-label="Увеличить фото — Врач клиники «Дантист»"><img data-media="gallery" data-index="2" alt="Врач клиники «Дантист»" loading="lazy"><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"></use></svg></span></button>
+            <button type="button" data-gallery="3" aria-label="Увеличить фото — Специалист в стоматологическом кабинете"><img data-media="gallery" data-index="3" alt="Специалист в стоматологическом кабинете" loading="lazy"><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"></use></svg></span></button>
+            <button type="button" data-gallery="4" aria-label="Увеличить фото — Кабинет и оборудование клиники"><img data-media="interior" alt="Кабинет и оборудование клиники" loading="lazy"><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom"></use></svg></span></button>
+      </div>
+    </div></section>
+    <section id="reviews" class="section reviews" aria-labelledby="reviews-title"><div class="wrap">
+      <div class="section-head"><div><h2 id="reviews-title">Отзывы пациентов</h2><p>Коротко о том, чем пациенты делятся после приёма.</p></div><a class="reviews-link" href="https://yandex.ru/maps/org/dantist/1029076168/reviews/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>Отзывы на Яндекс Картах</a></div>
+      <div class="review-grid">
+            <article class="review-card"><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg><h3>Удаление и имплантация</h3><p>Пациент Урала Маратовича описал удаление зуба с установкой имплантата за один приём. Во время операции под анестезией он ощущал лишь лёгкое давление.</p><a href="https://stomatologiya-info.ru/salavat/dantist-1029076168" target="_blank" rel="noopener">Источник отзыва</a></article>
+            <article class="review-card"><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg><h3>Многолетнее доверие</h3><p>В отзыве о Светлане Николаевне пациент рассказал, что обращается в клинику уже 25 лет, и отдельно поблагодарил её за лечение.</p><a href="https://yandex.ru/medicine/clinic/dantist_1029076168" target="_blank" rel="noopener">Источник отзыва</a></article>
+            <article class="review-card"><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg><h3>Бережное лечение</h3><p>Пациентка поблагодарила Дамира Хайдаровича за аккуратную работу. По её словам, процедуры прошли без боли, а результат вернул ей улыбку.</p><a href="https://yandex.ru/maps/org/dantist/1029076168/reviews/" target="_blank" rel="noopener">Источник отзыва</a></article>
+      </div><p class="rating-note">По данным клиники на момент подготовки материалов — 4.3 / 5 на Яндекс Картах, 23 оценки и 20 отзывов. Тексты приведены в пересказе.</p>
+    </div></section>
+    <section id="contacts" class="section" aria-labelledby="contacts-title"><div class="wrap contact-grid">
+      <div class="contact-info"><h2 id="contacts-title">Как нас найти</h2><dl class="contact-rows">
+        <div class="contact-row"><dt><span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg></span><span class="sr">Адрес</span></dt><dd><strong>Республика Башкортостан, г. Салават</strong><br>ул. Дзержинского, 5, 1 этаж · 453261</dd></div>
+        <div class="contact-row"><dt><span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span><span class="sr">Время работы</span></dt><dd>Пн – Пт: 09:00–19:00<br>Суббота: 09:00–15:00<br>Воскресенье: Выходной</dd></div>
+        <div class="contact-row"><dt><span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg></span><span class="sr">Телефон и ВКонтакте</span></dt><dd><a href="tel:+79174115723">+7 (917) 411-57-23</a><br><a href="https://vk.com/dantist_salavat" target="_blank" rel="noopener">Клиника ВКонтакте</a></dd></div>
+      </dl>
+      <button class="entrance-card" type="button" data-gallery="5" aria-label="Как нас найти — увеличить фото входа"><img data-media="entrance" alt="Фасад здания с вывеской «Дантист»" loading="lazy"><span><b>Как нас найти</b><small>Фото входа в клинику</small></span><svg class="icon" aria-hidden="true"><use href="#i-zoom"></use></svg></button></div>
+      <div class="map-box"><iframe title="Стоматология «Дантист» на Яндекс Картах" src="https://yandex.ru/map-widget/v1/?ll=55.920941%2C53.361351&amp;z=17&amp;mode=search&amp;oid=1029076168&amp;ol=biz" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <div class="map-caption"><b>Салават, ул. Дзержинского, 5</b><a class="btn btn-secondary" href="https://yandex.ru/maps/?rtext=~53.361351%2C55.920941&amp;rtt=auto" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-route"></use></svg>Построить маршрут</a></div></div>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#top" aria-label="Стоматология «Дантист» — начало страницы"><img data-media="logo" src="./logo.jpg" alt="" width="46" height="49"><span><small>Стоматология</small><strong>«Дантист»</strong></span></a><p class="subtle">г. Салават, ул. Дзержинского, 5, 1 этаж</p><a class="phone" href="tel:+79174115723"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>+7 (917) 411-57-23</a></div>
+    <div class="footer-credit">Разработка сайта: <a href="https://web-dev-02.github.io/site/" target="_blank" rel="noopener" class="underline hover:text-sky-600 transition">Игорь Казаков</a></div>
+  </footer>
+  <dialog class="booking" id="booking" aria-labelledby="book-title"><div class="booking-inner p-6 sm:p-8">
+    <div class="dialog-head"><h2 id="book-title">Запись на приём</h2><button class="icon-btn" type="button" data-close aria-label="Закрыть окно записи"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button></div>
+    <form class="fields space-y-4" id="book-form">
+      <label>Ваше имя<input id="patient" name="patient" required maxlength="100" autocomplete="given-name" placeholder="Как к вам обращаться?"></label>
+      <label>Предпочитаемый врач<select name="doctor" id="doctor"><option>Любой специалист</option><option>Ягафаров Урал Маратович</option><option>Смирнова Светлана Николаевна</option><option>Шарипов Дамир Хайдарович</option><option>Хайдаров Рашид Фазилович</option></select></label>
+      <label>Удобный день и время или комментарий<textarea name="comment" id="comment" rows="2" maxlength="800" placeholder="Например, Пн после 17:00 или Сб до 14:00"></textarea></label>
+      <div class="book-summary" id="book-summary" hidden><b>Ваш предварительный расчёт</b><pre id="book-estimate"></pre></div>
+      <p class="booking-note">Отправьте заявку в мессенджере. Время приёма подтвердит администратор.</p>
+      <div class="modal-grid sm:grid-cols-2">
+        <button type="submit" class="btn whatsapp w-full" value="wa"><svg class="messenger-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12.04 2a9.9 9.9 0 0 0-8.6 14.8L2 22l5.35-1.4A9.93 9.93 0 1 0 12.04 2Zm0 1.8a8.14 8.14 0 1 1-4.16 15.14l-.3-.18-3.04.8.8-2.95-.2-.32a8.13 8.13 0 0 1 6.9-12.5Zm-2.6 3.65c-.16-.38-.34-.4-.65-.4-.44 0-.69.02-.95.3-.42.46-.93 1.1-.93 2.16 0 1.06.77 2.13.88 2.27.1.15 1.56 2.5 3.84 3.4 1.89.74 2.27.64 2.69.6.42-.04 1.39-.56 1.58-1.11.19-.55.19-1.02.13-1.12-.06-.1-.22-.16-.47-.28l-1.65-.79c-.24-.09-.41-.15-.57.1-.16.25-.64.8-.79.97-.14.17-.29.18-.53.06a6.48 6.48 0 0 1-2.93-2.55c-.2-.3.2-.48.57-1.2.09-.17.05-.32-.01-.45l-.71-1.96Z"/></svg>WhatsApp</button>
+        <button type="submit" class="btn max w-full" value="max"><svg class="messenger-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12.5 2.1a9.7 9.7 0 0 0-9.7 9.7c0 1.3.22 2.45.65 3.55l-.93 4.7c-.18.87.48 1.5 1.32 1.32l4.52-1.04a9.74 9.74 0 1 0 4.14-18.23Zm-.06 4.2a5.55 5.55 0 1 1-.22 11.1c-1.8 0-2.85-.73-3.64-1.53-.35.75-.69 1.08-1.47 1.4.27-1.31.04-2.5-.15-3.72-.11-.59-.15-1.19-.1-1.8a5.55 5.55 0 0 1 5.58-5.45Z"/></svg>Мессенджер MAX</button>
+      </div>
+      <p id="message-status" class="message-status" role="status"></p><div class="manual-message" id="manual-copy" hidden><label>Текст для копирования<textarea readonly rows="4" id="manual-text"></textarea></label></div>
+    </form>
+  </div></dialog>
+  <dialog class="lightbox" id="lightbox" aria-labelledby="photo-title">
+    <div class="dialog-head"><h2 id="photo-title">Фотогалерея</h2><button class="icon-btn" type="button" data-close aria-label="Закрыть фотографию"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button></div>
+    <img class="light-img" id="light-img" alt="">
+    <div class="dialog-controls"><button class="icon-btn" type="button" id="prev" aria-label="Предыдущая фотография"><svg class="icon" aria-hidden="true"><use href="#i-left"></use></svg></button><span id="photo-count" aria-live="polite"></span><button class="icon-btn" type="button" id="next" aria-label="Следующая фотография"><svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></button></div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <noscript><p>Для калькулятора и онлайн-записи включите JavaScript или позвоните по номеру <a href="tel:+79174115723">+7 (917) 411-57-23</a>.</p></noscript>
+  <script>
+    const CLINIC_MEDIA = Object.freeze({
+      logo: ['лого', 'logo', '13', 'icon'],
+      hero: '1',
+      consultation: '3',
+      implantsDetail: '2',
+      team: '7',
+      doctorMale: '8',
+      doctorFemale: '4',
+      gallery: ['5', '6', '9', '10'],
+      interior: ['кабинет', 'kabinet', '11', 'clinic'],
+      entrance: ['вход', 'vhod', '12', 'facade', 'entrance', 'centr']
+    });
+
+    // Try the files supplied with this page first, then the alternative names and formats.
+    const installedImages = new Set(['logo', 'centr', ...Array.from({ length: 11 }, (_, i) => String(i + 1))]);
+    const imageCache = new Map();
+    const pendingImages = new WeakMap();
+    const extensions = ['.jpg', '.jpeg', '.png', '.webp'];
+    const medicalFallback = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><rect width="160" height="120" fill="#eaf5f1"/><circle cx="80" cy="60" r="34" fill="#d4eae1"/><path d="M75 41h10v14h14v10H85v14H75V65H61V55h14Z" fill="#268578"/></svg>'
+    );
+
+    function probeImage(url) {
+      return new Promise(resolve => {
+        const probe = new Image();
+        probe.onload = () => resolve(true);
+        probe.onerror = () => resolve(false);
+        probe.src = url;
+      });
+    }
+
+    async function findLocalImage(names) {
+      for (const name of names) {
+        for (const ext of extensions) {
+          const url = `./${encodeURI(name)}${ext}`;
+          if (await probeImage(url)) return url;
+        }
+      }
+      return medicalFallback;
+    }
+
+    async function resolveLocalImage(candidates, imgElement) {
+      const names = (Array.isArray(candidates) ? candidates : [candidates])
+        .filter(name => typeof name === 'string' && /^[\p{L}\p{N} _-]+(?:\.(?:jpe?g|png|webp))?$/iu.test(name))
+        .map(name => name.replace(/\.(?:jpe?g|png|webp)$/i, ''))
+        .sort((a, b) => Number(installedImages.has(b)) - Number(installedImages.has(a)));
+      const key = JSON.stringify(names);
+      pendingImages.set(imgElement, key);
+      if (!imageCache.has(key)) imageCache.set(key, findLocalImage(names));
+      const url = await imageCache.get(key);
+      if (pendingImages.get(imgElement) === key && imgElement.getAttribute('src') !== url) imgElement.src = url;
+      return url;
+    }
+
+    function loadMedia(img) {
+      const value = CLINIC_MEDIA[img.dataset.media];
+      const candidates = img.hasAttribute('data-index') ? value[Number(img.dataset.index)] : value;
+      return resolveLocalImage(candidates, img);
+    }
+
+    const lazyObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        lazyObserver.unobserve(target);
+        loadMedia(target);
+      });
+    }, { rootMargin: '350px' }) : null;
+
+    document.querySelectorAll('img[data-media]').forEach(img => {
+      if (img.loading === 'lazy' && lazyObserver) lazyObserver.observe(img);
+      else loadMedia(img);
+    });
+
+    const services = [
+      { id: 'consult-therapy', group: 'consult', name: 'Консультация стоматолога-терапевта', price: 0 },
+      { id: 'consult-ortho', group: 'consult', name: 'Консультация стоматолога-ортопеда', price: 0 },
+      { id: 'osstem', group: 'implants', name: 'Имплантация системой Osstem (Южная Корея)', price: 20000, old: 31500, discount: 37, note: 'Консультация и аппаратное обследование + имплант (без формирователя) + операция.' },
+      { id: 'former', group: 'implants', name: 'Установка формирователя десны', price: 2500, old: 3500, discount: 29 },
+      { id: 'graft', group: 'implants', name: 'Увеличение биотипа десны в области одного имплантата', price: 7000, old: 8500, discount: 18, note: 'Забор трансплантата с бугра верхней челюсти, неба.' },
+      { id: 'immediate', group: 'surgery', name: 'Удаление зуба (с одномоментной установкой имплантата)', price: 2000 },
+      { id: 'delayed', group: 'surgery', name: 'Удаление зуба перед имплантацией (отсроченная установка)', price: 4000 },
+      { id: 'wisdom', group: 'surgery', name: 'Удаление зуба мудрости', price: 5000 },
+      { id: 'roots', group: 'surgery', name: 'Удаление зуба сложное с разъединениями корней', price: 5000 },
+      { id: 'impacted', group: 'surgery', name: 'Удаление ретинированного зуба мудрости', price: 8000 },
+      { id: 'bone', group: 'surgery', name: 'Наращивание костной ткани', price: 20000, from: true },
+      { id: 'sinus-small', group: 'surgery', name: 'Открытый синус-лифт (малый)', price: 25000, old: 27500, discount: 9 },
+      { id: 'sinus-medium', group: 'surgery', name: 'Открытый синус-лифт (средний)', price: 35000, old: 39000, discount: 10 },
+      { id: 'caries', group: 'therapy', name: 'Лечение кариеса', price: 3500, from: true },
+      { id: 'hygiene', group: 'therapy', name: 'Профгигиена', price: 3000, from: true },
+      { id: 'crown', group: 'therapy', name: 'Коронка', price: 9500, from: true }
+    ];
+    const groups = [
+      { id: 'consult', title: 'Бесплатные консультации', icon: 'chat' },
+      { id: 'implants', title: 'Имплантация', icon: 'tooth' },
+      { id: 'surgery', title: 'Хирургия', icon: 'medical' },
+      { id: 'therapy', title: 'Терапия и протезирование', icon: 'shield' }
+    ];
+    const byId = new Map(services.map(service => [service.id, service]));
+    const quantities = new Map();
+    const $ = id => document.getElementById(id);
+    const numberFormat = new Intl.NumberFormat('ru-RU');
+    const money = amount => numberFormat.format(amount) + ' ₽';
+    const unitPrice = service => (service.from ? 'от ' : '') + money(service.price);
+    const icon = (id, extra = '') => `<svg class="icon ${extra}" aria-hidden="true"><use href="#i-${id}"></use></svg>`;
+
+    function priceRow(service) {
+      const discount = service.old ? `<s>${money(service.old)}</s><span class="tag">-${service.discount}%</span>` : '';
+      const price = service.price === 0 ? 'Бесплатно · 0 ₽' : unitPrice(service);
+      return `<article class="price-row">
+        <div><h3>${service.name}</h3>${service.note ? `<p>${service.note}</p>` : ''}</div>
+        <div class="row-money"><b>${price}</b>${discount}</div>
+        <button type="button" class="btn btn-secondary w-full" data-add="${service.id}" aria-label="Добавить в расчёт — ${service.name}">+ В расчёт</button>
+      </article>`;
+    }
+
+    function calculatorRow(service) {
+      const name = `<span><span class="calc-name">${service.name}</span><span class="calc-unit">${unitPrice(service)}</span></span>`;
+      if (service.price === 0) {
+        return `<label class="calc-row">${name}<input class="check" type="checkbox" data-consult="${service.id}" aria-label="${service.name} — 0 ₽"></label>`;
+      }
+      return `<div class="calc-row">${name}
+        <div class="stepper" role="group" aria-label="Количество — ${service.name}">
+          <button type="button" data-step="-1" data-service="${service.id}" aria-label="Уменьшить — ${service.name}" disabled>−</button>
+          <output id="quantity-${service.id}" aria-label="Количество">0</output>
+          <button type="button" data-step="1" data-service="${service.id}" aria-label="Увеличить — ${service.name}">+</button>
+        </div></div>`;
+    }
+
+    $('price-list').innerHTML = services.filter(service => service.group !== 'therapy').map(priceRow).join('');
+    $('calc-groups').innerHTML = groups.map(group => `<details class="calc-group" id="group-${group.id}" ${group.id === 'implants' ? 'open' : ''}>
+      <summary><span class="mini-title">${icon(group.icon)}${group.title}</span>${icon('chev', 'chev')}</summary>
+      <div class="calc-rows">${services.filter(service => service.group === group.id).map(calculatorRow).join('')}</div>
+    </details>`).join('');
+
+    function estimate() {
+      const items = services.filter(service => quantities.has(service.id)).map(service => {
+        const quantity = quantities.get(service.id);
+        return { service, quantity, subtotal: service.price * quantity, saving: ((service.old || service.price) - service.price) * quantity };
+      });
+      return { items, total: items.reduce((sum, item) => sum + item.subtotal, 0), savings: items.reduce((sum, item) => sum + item.saving, 0) };
+    }
+
+    function estimateText(result) {
+      const lines = result.items.map(({ service, quantity, subtotal }) => `• ${service.name} × ${quantity} — ${service.from ? 'от ' : ''}${money(subtotal)}`);
+      return [...lines, 'Итого ориентировочно: ' + money(result.total), 'Ваша экономия по акциям: ' + money(result.savings)].join('\n');
+    }
+
+    function setQuantity(id, requested) {
+      const service = byId.get(id);
+      const quantity = service.price === 0 ? Number(requested > 0) : Math.max(0, requested);
+      if (quantity) quantities.set(id, quantity);
+      else quantities.delete(id);
+      if (service.price === 0) {
+        document.querySelector(`[data-consult="${id}"]`).checked = Boolean(quantity);
+      } else {
+        const output = $('quantity-' + id);
+        output.value = String(quantity);
+        output.previousElementSibling.disabled = quantity === 0;
+      }
+      const result = estimate();
+      $('selected-list').innerHTML = result.items.map(({ service: item, quantity: qty, subtotal }) =>
+        `<li><span>${item.name} × ${qty}</span><span>${money(subtotal)}</span></li>`).join('');
+      $('empty-estimate').hidden = result.items.length > 0;
+      $('transfer').disabled = result.items.length === 0;
+      $('total').textContent = money(result.total);
+      $('savings').textContent = money(result.savings);
+      $('saving-line').classList.toggle('has-savings', result.savings > 0);
+    }
+
+    let toastTimer;
+    function announce(text) {
+      clearTimeout(toastTimer);
+      $('toast').textContent = text;
+      toastTimer = setTimeout(() => { $('toast').textContent = ''; }, 3100);
+    }
+
+    $('calc-groups').addEventListener('change', event => {
+      const input = event.target.closest('[data-consult]');
+      if (input) setQuantity(input.dataset.consult, Number(input.checked));
+    });
+    $('calc-groups').addEventListener('click', event => {
+      const control = event.target.closest('[data-step]');
+      if (control) setQuantity(control.dataset.service, (quantities.get(control.dataset.service) || 0) + Number(control.dataset.step));
+    });
+    $('prices').addEventListener('click', event => {
+      const button = event.target.closest('[data-add]');
+      if (!button) return;
+      const service = byId.get(button.dataset.add);
+      const current = quantities.get(service.id) || 0;
+      setQuantity(service.id, current + 1);
+      const text = service.price === 0 && current ? 'Уже в расчёте' : 'Добавлено в расчёт';
+      announce(text + ': ' + service.name + ' · ' + quantities.get(service.id) + ' шт.');
+    });
+    $('open-prices').addEventListener('click', () => { $('full-prices').open = true; });
+    $('choose-consult').addEventListener('click', () => {
+      $('group-consult').open = true;
+      $('group-implants').open = false;
+    });
+
+    function toggleMenu(open) {
+      $('mobile-menu').hidden = !open;
+      $('mobile-menu').classList.toggle('open', open);
+      $('menu-button').setAttribute('aria-expanded', String(open));
+      $('menu-button').setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      $('menu-button').innerHTML = icon(open ? 'x' : 'menu');
+    }
+    $('menu-button').addEventListener('click', () => toggleMenu($('mobile-menu').hidden));
+    document.addEventListener('click', event => {
+      if (!$('mobile-menu').hidden && (!event.target.closest('.header') || event.target.closest('a, [data-book]'))) toggleMenu(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !$('mobile-menu').hidden) {
+        toggleMenu(false);
+        $('menu-button').focus();
+      }
+    });
+    matchMedia('(min-width:1001px)').addEventListener('change', event => {
+      if (event.matches) toggleMenu(false);
+    });
+
+    function showDialog(dialog) {
+      dialog.showModal();
+      document.body.classList.add('locked');
+    }
+    document.querySelectorAll('dialog').forEach(dialog => {
+      dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('close', () => document.body.classList.toggle('locked', Boolean(document.querySelector('dialog[open]'))));
+      dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+      });
+    });
+
+    document.querySelectorAll('[data-book]').forEach(button => button.addEventListener('click', () => {
+      toggleMenu(false);
+      const result = estimate();
+      $('doctor').value = button.dataset.book || 'Любой специалист';
+      $('book-summary').hidden = result.items.length === 0;
+      $('book-estimate').textContent = result.items.length ? estimateText(result) : '';
+      $('message-status').textContent = '';
+      $('manual-copy').hidden = true;
+      showDialog($('booking'));
+      $('patient').focus({ preventScroll: true });
+    }));
+
+    function bookingMessage() {
+      const result = estimate();
+      const lines = ['Стоматология «Дантист»', 'Здравствуйте! Хочу записаться на приём.',
+        'Пациент: ' + $('patient').value.trim(), 'Врач: ' + $('doctor').value,
+        result.items.length ? 'Выбранные услуги:\n' + estimateText(result) : 'Услуги: подберём на консультации.'];
+      if ($('comment').value.trim()) lines.push('Удобное время или комментарий: ' + $('comment').value.trim());
+      return lines.join('\n');
+    }
+
+    function legacyCopy(message) {
+      const field = document.createElement('textarea');
+      field.value = message;
+      field.setAttribute('readonly', '');
+      field.style.cssText = 'position:fixed;left:0;top:0;opacity:0;pointer-events:none';
+      const previous = document.activeElement;
+      $('book-form').append(field);
+      field.focus();
+      field.select();
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch { /* Manual copying is available below. */ }
+      field.remove();
+      previous?.focus({ preventScroll: true });
+      return copied;
+    }
+    async function copyBooking(message) {
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(message);
+          return true;
+        } catch { /* Browsers without clipboard permission may still support a selection copy. */ }
+      }
+      return legacyCopy(message);
+    }
+
+    $('patient').addEventListener('input', () => $('patient').setCustomValidity(''));
+    $('book-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!$('patient').value.trim()) {
+        $('patient').setCustomValidity('Введите ваше имя');
+        $('patient').reportValidity();
+        return;
+      }
+      const message = bookingMessage();
+      $('manual-copy').hidden = true;
+      if (event.submitter?.value !== 'max') {
+        window.open('https://wa.me/79174115723?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
+        return;
+      }
+      const copyResult = copyBooking(message);
+      window.open('https://max.ru/', '_blank', 'noopener,noreferrer');
+      if (await copyResult) {
+        $('message-status').textContent = 'Текст заявки скопирован! Вставьте его в открывшемся чате MAX';
+      } else {
+        $('message-status').textContent = 'Скопируйте текст заявки и вставьте его в чат MAX.';
+        $('manual-text').value = message;
+        $('manual-copy').hidden = false;
+        $('manual-text').focus();
+        $('manual-text').select();
+      }
+    });
+
+    const photoButtons = [...document.querySelectorAll('[data-gallery]')];
+    const galleryCount = CLINIC_MEDIA.gallery.length + 1;
+    let photoIndex = 0;
+    function displayPhoto(index) {
+      photoIndex = index;
+      const thumbnail = photoButtons[index].querySelector('img');
+      const candidates = index < CLINIC_MEDIA.gallery.length ? CLINIC_MEDIA.gallery[index] :
+        index < galleryCount ? CLINIC_MEDIA.interior : CLINIC_MEDIA.entrance;
+      const image = $('light-img');
+      image.removeAttribute('src');
+      image.alt = thumbnail.alt;
+      resolveLocalImage(candidates, image);
+      $('photo-title').textContent = thumbnail.alt;
+      const isEntrance = index === galleryCount;
+      $('prev').hidden = isEntrance;
+      $('next').hidden = isEntrance;
+      $('photo-count').textContent = isEntrance ? 'Салават, ул. Дзержинского, 5' : `Фото ${index + 1} из ${galleryCount}`;
+    }
+    function stepPhoto(step) {
+      if (photoIndex < galleryCount) displayPhoto((photoIndex + step + galleryCount) % galleryCount);
+    }
+    photoButtons.forEach(button => button.addEventListener('click', () => {
+      displayPhoto(Number(button.dataset.gallery));
+      showDialog($('lightbox'));
+    }));
+    $('prev').addEventListener('click', () => stepPhoto(-1));
+    $('next').addEventListener('click', () => stepPhoto(1));
+    $('lightbox').addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      stepPhoto(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+  </script>
+</body>
+</html>
